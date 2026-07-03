@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>News in 60 Seconds - AI Daily Briefing</title>
+    
+    <!-- Premium Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Background elements for visual premium styling -->
+    <div class="blob-glow-1"></div>
+    <div class="blob-glow-2"></div>
+
+    <div class="app-container">
+      <header class="app-header">
+        <div class="logo-area">
+          <span class="logo-icon">⏱️</span>
+          <div>
+            <h1>News in 60s</h1>
+            <p class="subtitle">AI-Powered Morning Briefing</p>
+          </div>
+        </div>
+        <div class="header-controls">
+          <span id="connection-badge" class="badge badge-simulated">Simulated Mode</span>
+          <button id="theme-toggle" class="theme-btn" aria-label="Toggle Theme">
+            <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="app-main">
+        <!-- Control Center Section -->
+        <section class="control-panel glass">
+          <div class="panel-section">
+            <h3>1. Select Scope</h3>
+            <div class="scope-tabs" id="scope-selector">
+              <button class="scope-tab active" data-scope="world">🌐 World</button>
+              <button class="scope-tab" data-scope="india">🇮🇳 India</button>
+              <button class="scope-tab" data-scope="state">🏛️ State</button>
+              <button class="scope-tab" data-scope="district">🏡 District</button>
+            </div>
+          </div>
+
+          <!-- Dynamic Geographic Filters -->
+          <div id="geo-filters-container" class="panel-section-row hidden">
+            <div class="panel-section half" id="state-filter-box">
+              <h3>Select State</h3>
+              <select id="state-select" class="form-select">
+                <!-- Populated dynamically via JS -->
+              </select>
+            </div>
+            
+            <div class="panel-section half hidden" id="district-filter-box">
+              <h3>Select District / City</h3>
+              <select id="district-select" class="form-select">
+                <!-- Populated dynamically via JS based on state -->
+              </select>
+            </div>
+          </div>
+
+          <div class="panel-section-row">
+            <div class="panel-section half">
+              <h3>2. Language</h3>
+              <select id="language-select" class="form-select">
+                <option value="en">English (US/UK)</option>
+                <option value="te">తెలుగు (Telugu)</option>
+                <option value="es">Español (Spanish)</option>
+                <option value="fr">Français (French)</option>
+                <option value="de">Deutsch (German)</option>
+              </select>
+            </div>
+            
+            <div class="panel-section half flex-end">
+              <button id="settings-toggle" class="btn-secondary">
+                <svg class="gear-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                API Credentials
+              </button>
+            </div>
+          </div>
+
+          <!-- Collapsible Credentials Panel -->
+          <div id="credentials-panel" class="collapsible-panel hidden">
+            <div class="credentials-box">
+              <div class="input-group">
+                <label for="news-api-key">NewsAPI Key <span class="label-hint">(optional)</span></label>
+                <input type="password" id="news-api-key" placeholder="Enter NewsAPI Key..." autocomplete="off" />
+              </div>
+              <div class="input-group">
+                <label for="gemini-api-key">Gemini API Key <span class="label-hint">(optional)</span></label>
+                <input type="password" id="gemini-api-key" placeholder="Enter Gemini API Key..." autocomplete="off" />
+              </div>
+              <div class="credentials-actions">
+                <button id="save-credentials-btn" class="btn-primary-sm">Save Keys</button>
+                <p class="credentials-info">Keys are saved locally in `user_prefs.json` and are not shared elsewhere.</p>
+              </div>
+            </div>
+          </div>
+
+          <button id="generate-btn" class="btn-generate">
+            <span class="btn-text">Generate 60s Briefing</span>
+            <span class="btn-glow"></span>
+          </button>
+        </section>
+
+        <!-- Briefing Display Section -->
+        <section class="briefing-container">
+          <div id="loading-state" class="glass hidden">
+            <div class="skeleton-header"></div>
+            <div class="skeleton-line delay-1"></div>
+            <div class="skeleton-line delay-2"></div>
+            <div class="skeleton-line delay-3"></div>
+            <p class="loading-message">Synthesizing articles with AI...</p>
+          </div>
+
+          <div id="briefing-card" class="briefing-card glass hidden">
+            <div class="briefing-header">
+              <h2 id="briefing-title">Your Daily Briefing</h2>
+              <div class="audio-controls">
+                <button id="tts-btn" class="btn-circle" title="Listen to Briefing">
+                  <svg class="play-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+                  <svg class="stop-icon hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"/></svg>
+                </button>
+                <span class="audio-hint">Listen</span>
+              </div>
+            </div>
+
+            <!-- 60-Second Reading Progress Bar -->
+            <div class="timer-container">
+              <div id="timer-bar" class="timer-bar"></div>
+              <div class="timer-labels">
+                <span>0s</span>
+                <span>30s</span>
+                <span>60s</span>
+              </div>
+            </div>
+
+            <p id="briefing-text" class="briefing-text"></p>
+            
+            <div class="briefing-metadata">
+              <span id="word-count-badge">0 words</span>
+              <span id="read-time-badge">~60s read</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Sources Section -->
+        <section id="sources-container" class="sources-container hidden">
+          <h3>Verified News Stories <span class="badge-hint">(Click any card for a 3-bullet AI deep-dive)</span></h3>
+          <div id="sources-grid" class="sources-grid">
+            <!-- Article cards rendered dynamically -->
+          </div>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <p>Built with FastAPI, Gemini Flash, and pure Vanilla web tech.</p>
+        <p>&copy; 2026 News in 60 Seconds</p>
+      </footer>
+    </div>
+
+    <!-- Article Detail Modal -->
+    <div id="detail-modal" class="modal-overlay hidden">
+      <div class="modal-content glass">
+        <button id="modal-close-btn" class="modal-close" aria-label="Close modal">&times;</button>
+        <div class="modal-body">
+          <h2 id="modal-title">Article Analysis</h2>
+          
+          <div id="modal-loading" class="hidden">
+            <div class="skeleton-line delay-1"></div>
+            <div class="skeleton-line delay-2"></div>
+            <div class="skeleton-line delay-3"></div>
+            <p class="loading-message">Analyzing story and generating takeaways...</p>
+          </div>
+
+          <div id="modal-data">
+            <ul id="modal-bullets" class="bullet-list">
+              <!-- Key bullets loaded via API -->
+            </ul>
+            <div class="modal-actions">
+              <a id="modal-link" href="#" target="_blank" class="btn-primary-sm">Read Original Publisher Article</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="app.js?v=2"></script>
+  </body>
+</html>

@@ -1,0 +1,22 @@
+# API Keys and Secrets
+.env
+backend/.env
+
+# Python Environment
+.venv/
+venv/
+ENV/
+env/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# User Preferences (Local Data)
+backend/models/user_prefs.json
+
+# IDEs & System files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
